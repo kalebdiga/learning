@@ -20,6 +20,15 @@ async function createApp() {
   const server = http.createServer((req, res) => {
     res.setHeader('Content-Type', 'application/json');
 
+  if (req.url === '/health') {
+    res.writeHead(200, {
+      'Content-Type': 'application/json'
+    });
+
+    return res.end(JSON.stringify({
+      status: 'healthy'
+    }));
+  }
     res.end(JSON.stringify({
       api: 'Running',
       redis: message
